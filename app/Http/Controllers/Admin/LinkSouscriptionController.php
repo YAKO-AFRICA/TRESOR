@@ -235,7 +235,7 @@ class LinkSouscriptionController extends Controller
     public function remarckStore(Request $request)
     {
 
-    Log::info("debut de traitement soumission");
+        Log::info("debut de traitement soumission");
 
 
         $id = $request->contrat_id;

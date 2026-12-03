@@ -78,7 +78,7 @@ class ProductionController extends Controller
             ->withCount('beneficiaires')
             ->where('organisme', "DGTCP");
 
-        $defaultColumns = ['#','Souscripteur','Nombre d\'enfants','Date de naissance Agent', 'Date Effet', 'Prime', 'Capital', 'Status'];
+        $defaultColumns = ['#','Souscripteur','Nombre d\'enfants','Date de naissance Agent', 'Date Effet', 'Prime', 'Capital', 'Status','Observation'];
 
         $selectedStatus = $request->input('etape');
 

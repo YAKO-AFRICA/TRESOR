@@ -60,7 +60,7 @@
                     </thead>
                     <tbody>
                         @forelse ($datas['allPropositionsFiltered'] as $item)
-                        <tr class="articleByCat {{ trim((string) $item->details) !== '' ? 'table-warning' : '' }}" data-status="{{ strtolower($item->etape) }}">
+                        <tr class="articleByCat {{ trim((string) $item->details) !== '' && !in_array($item->etape, [2, 3]) ? 'table-warning' : '' }}" data-status="{{ strtolower($item->etape) }}">
                             <td>{{ $item->id }}</td>
                             <td>{{ $item->adherent->nom ?? "" }} {{ $item->adherent->prenom ?? "" }}</td>
                             <td>{{ $item->beneficiaires_count }}</td>
@@ -83,9 +83,12 @@
                             </td>
 
                             <td>
-                                @if (trim((string) $item->details) !== '')
+                                @if (trim((string) $item->details) !== '' && in_array($item->etape, [2, 3]))
+                                    <span class="badge rounded-pill text-success bg-light-success me-1">Déjà traitée</span>
+                                    <span title="{{ $item->details }}">{{ Str::limit(trim($item->details), 30) }}</span>
+                                @elseif (trim((string) $item->details) !== '')
                                     <span class="badge rounded-pill text-warning bg-light-warning me-1">À suivre</span>
-                                    <span title="{{ $item->details }}">{{ Str::limit(trim($item->details), 120) }}</span>
+                                    <span title="{{ $item->details }}">{{ Str::limit(trim($item->details), 30) }}</span>
                                 @else
                                     <span class="text-muted">Aucune observation</span>
                                 @endif
@@ -117,13 +120,13 @@
                                         @endcan
 
                                     @else
-                                    <a href="javascript:;" class="ms-3 text-muted" title="Vous ne pouvez pas modifier une proposition transmise ou migrer">
-                                        <i class='bx bxs-edit'></i>
-                                    </a>
-                                    <a class="ms-3 text-muted" data-uuid="{{$item->id}}" title="Vous ne pouvez pas supprimer une proposition transmise ou migrer">
+                                        <a href="javascript:;" class="ms-3 text-muted" title="Vous ne pouvez pas modifier une proposition transmise ou migrer">
+                                            <i class='bx bxs-edit'></i>
+                                        </a>
+                                        <a class="ms-3 text-muted" data-uuid="{{$item->id}}" title="Vous ne pouvez pas supprimer une proposition transmise ou migrer">
 
-                                        <i class='bx bxs-trash' style="cursor: pointer"></i>
-                                    </a>
+                                            <i class='bx bxs-trash' style="cursor: pointer"></i>
+                                        </a>
                                     @endif
 
 
